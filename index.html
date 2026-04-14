@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ознакомление с обновлениями</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 32px;
+            max-width: 480px;
+            width: 100%;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            user-select: none;
+            padding: 16px 20px;
+            border: 2px solid #4a90d9;
+            border-radius: 10px;
+            background: #f0f7ff;
+            box-shadow: 0 4px 12px rgba(74, 144, 217, 0.15);
+            transition: all 0.2s ease;
+        }
+
+        .checkbox-row:hover {
+            background: #e3f0ff;
+            box-shadow: 0 6px 16px rgba(74, 144, 217, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .checkbox-row.checked {
+            background: #4a90d9;
+            border-color: #4a90d9;
+            box-shadow: 0 4px 12px rgba(74, 144, 217, 0.3);
+        }
+
+        .checkbox-row.checked:hover {
+            background: #3a7bc8;
+            box-shadow: 0 6px 16px rgba(74, 144, 217, 0.4);
+        }
+
+        .custom-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #4a90d9;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: #fff;
+            transition: all 0.2s ease;
+        }
+
+        .checkbox-row.checked .custom-checkbox {
+            background: #fff;
+            border-color: #fff;
+        }
+
+        .custom-checkbox svg {
+            width: 14px;
+            height: 14px;
+            stroke: #4a90d9;
+            stroke-width: 3;
+            fill: none;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.2s ease;
+        }
+
+        .checkbox-row.checked .custom-checkbox svg {
+            opacity: 1;
+            transform: scale(1);
+            stroke: #4a90d9;
+        }
+
+        .checkbox-label {
+            font-size: 15px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .checkbox-row.checked .checkbox-label {
+            color: #fff;
+        }
+
+        .status {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 14px;
+            color: #888;
+            transition: all 0.3s ease;
+        }
+
+        .status.done {
+            color: #2e7d32;
+            font-weight: 600;
+        }
+
+        .status.done::before {
+            content: "✅ ";
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="checkbox-row" id="checkboxRow" onclick="toggleCheck()">
+        <div class="custom-checkbox">
+            <svg viewBox="0 0 24 24">
+                <polyline points="4 12 10 18 20 6"></polyline>
+            </svg>
+        </div>
+        <span class="checkbox-label">Я ознакомлен с обновлениями</span>
+    </div>
+
+    <div class="status" id="status">Поставь галочку для подтверждения</div>
+</div>
+
+<script>
+    function toggleCheck() {
+        const row = document.getElementById('checkboxRow');
+        const status = document.getElementById('status');
+
+        row.classList.toggle('checked');
+
+        if (row.classList.contains('checked')) {
+            status.textContent = 'Спасибо! Ты ознакомился с обновлениями.';
+            status.classList.add('done');
+        } else {
+            status.textContent = 'Поставь галочку для подтверждения';
+            status.classList.remove('done');
+        }
+    }
+</script>
+
+</body>
+</html>
